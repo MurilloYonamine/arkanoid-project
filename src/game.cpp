@@ -92,7 +92,7 @@ void Game::Start() {
 			m_Ball.DrawDebug(10, 40, 20);
 			m_Player.DrawDebug(10, 70, 20);
 			for (Brick & brick : m_Bricks) {
-				brick.DrawDebug(0, 0, 0);
+				brick.DrawDebug();
 			}
 		}
 

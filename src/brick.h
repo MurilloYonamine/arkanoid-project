@@ -14,7 +14,7 @@ public:
 	void Disable();
 	void Reset();
 
-	void DrawDebug(int x, int y, int textSize) const;
+	void DrawDebug() const;
 
 	Rectangle GetCollision() const { return m_Collision; }
 	bool IsActive() const { return m_IsActive; }

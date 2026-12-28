@@ -32,7 +32,7 @@ void Brick::Reset() {
 	m_IsActive = true;
 }
 
-void Brick::DrawDebug(int x, int y, int textSize) const {
+void Brick::DrawDebug() const {
 	if (!m_IsActive) return;
 
 	float scale = static_cast<float>(Config::SCREEN_SCALE);
