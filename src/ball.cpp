@@ -92,6 +92,7 @@ void Ball::CheckWallCollisions() {
 void Ball::CheckBrickCollision() {
 	for (size_t i = 0; i < m_Bricks.size(); i++) {
 		Brick& brick = m_Bricks[i];
+		if (!brick.IsActive()) continue;
 
 		Rectangle brickCollision = brick.GetCollision();
 		bool isColliding = CheckCollisionCircleRec(m_Position, RADIUS, brickCollision);
