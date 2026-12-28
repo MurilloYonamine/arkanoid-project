@@ -19,7 +19,7 @@ public:
 	Rectangle GetCollision() const { return m_Collision; }
 	bool IsActive() const { return m_IsActive; }
 
-	static constexpr Vector2 SIZE = { 4, 1 };
+	static constexpr Vector2 SIZE = { 14, 6 };
 
 private:
 
