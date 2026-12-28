@@ -21,6 +21,8 @@ public:
 private:
 	static constexpr Color m_BackgroundColor = { 30, 30, 30, 255 };
 
+	bool m_ShowDebug = false;
+
 	RenderTexture2D m_RenderTarget;
 
 	Player m_Player;

@@ -18,6 +18,8 @@ public:
 
 	void Move();
 
+	void DrawDebug(int x, int y, int textSize) const;
+
 	inline Rectangle GetCollision() const { return m_Collision; }
 
 private:

@@ -14,8 +14,19 @@ void Ball::Init() {
 
 void Ball::Draw() {
 	DrawCircleV(m_Position, RADIUS, m_Color);
-	DrawCircleLinesEx(m_Position, RADIUS, 1.0f, LIME);
-	DrawArrow(m_Position, m_Direction, 20.0f, LIME);
+}
+
+void Ball::DrawDebug(int x, int y, int textSize) {
+	int scale = Config::SCREEN_SCALE;
+	Vector2 position = Vector2Scale(m_Position, scale);
+
+	DrawCircleLinesV(position, RADIUS * scale, LIME);
+	DrawArrow(position, m_Direction, 20.0f * scale, LIME);
+
+	DrawText(
+		TextFormat("Ball Direction: (%.2f, %.2f)", m_Direction.x, m_Direction.y),
+		x, y, textSize, LIME
+	);
 }
 
 void Ball::Update() {

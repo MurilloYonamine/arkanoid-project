@@ -24,8 +24,14 @@ Game::~Game() {
 void Game::Start() {
 	while (!WindowShouldClose())
 	{
+
+		// === Input ===
 		if (IsKeyPressed(KEY_R)) {
 			Reset();
+		}
+
+		if (IsKeyPressed(KEY_F1)) {
+			m_ShowDebug = !m_ShowDebug;
 		}
 
 		// === Update ===
@@ -55,7 +61,12 @@ void Game::Start() {
 				WHITE
 			);
 
-			DrawFPS(10, 10);
+			// === Debug ===
+			if (m_ShowDebug) {
+				DrawFPS(10, 10);
+				m_Ball.DrawDebug(10, 40, 20);
+				m_Player.DrawDebug(10, 70, 20);
+			}
 
 		EndDrawing();
 	}

@@ -5,6 +5,7 @@
 #include "config.h"
 
 #include <iostream>
+#include <raymath.h>
 
 void Player::Init() {
 	SetInitialPosition();
@@ -15,7 +16,6 @@ void Player::Init() {
 
 void Player::Draw() {
 	DrawRectangleV(m_Position, SIZE, m_Color);
-	DrawRectangleLinesEx(m_Collision, 1.0f, LIME);
 }
 
 void Player::Update() {
@@ -48,6 +48,21 @@ void Player::Move() {
 	}
 
 	UpdateCollisionPosition();
+}
+
+void Player::DrawDebug(int x, int y, int textSize) const {
+	int scale = Config::SCREEN_SCALE;
+	Vector2 position = Vector2Scale(m_Position, scale);
+	DrawRectangleLinesEx(
+		{ position.x, position.y, SIZE.x * scale, SIZE.y * scale },
+		1.0f,
+		LIME
+	);
+	
+	DrawText(
+		TextFormat("Player Position: %.2f", m_Position.x),
+		x, y, textSize, LIME
+	);
 }
 
 void Player::UpdateCollisionPosition() {

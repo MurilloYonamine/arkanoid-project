@@ -13,6 +13,8 @@ public:
 	void Update();
 	void Reset();
 
+	void DrawDebug(int x, int y, int textSize);
+
 private:
 	static constexpr float RADIUS = 4.0f;
 
