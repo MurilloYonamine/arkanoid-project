@@ -5,24 +5,24 @@
 #include <cstdint>
 #include <memory>
 #include "raylib.h"
+
 #include "player.h"
+#include "ball.h"
 
 class Game {
 
 public:
 	Game();
-	~Game() = default;
+	~Game();
 
 	void Start();
+	void Reset();
 
 private:
-	static constexpr uint16_t SCREEN_WIDTH = 224;
-	static constexpr uint16_t SCREEN_HEIGHT = 256;
-	static constexpr uint16_t SCREEN_SCALE = 3;
-	static constexpr int WINDOW_WIDTH = SCREEN_WIDTH * SCREEN_SCALE;
-	static constexpr int WINDOW_HEIGHT = SCREEN_HEIGHT * SCREEN_SCALE;
-
 	static constexpr Color m_BackgroundColor = { 30, 30, 30, 255 };
 
+	RenderTexture2D m_RenderTarget;
+
 	Player m_Player;
+	Ball m_Ball;
 };
