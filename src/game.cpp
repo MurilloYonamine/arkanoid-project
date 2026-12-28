@@ -58,9 +58,6 @@ void Game::Start() {
 		// === Update ===
 		m_Player.Update();
 		m_Ball.Update();
-		for (Brick & brick : m_Bricks) {
-			m_Ball.CheckBrickCollision();
-		}
 
 		BeginTextureMode(m_RenderTarget);
 

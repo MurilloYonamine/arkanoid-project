@@ -45,6 +45,7 @@ void Ball::Update() {
 	// Collisions
 	CheckPlayerCollision();
 	CheckWallCollisions();
+	CheckBrickCollision();
 }
 
 void Ball::Reset() {
