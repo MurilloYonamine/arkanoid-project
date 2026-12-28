@@ -4,7 +4,7 @@
 #include "game.h"
 #include "config.h"
 
-Game::Game() : m_Ball(m_Player) {
+Game::Game() : m_Ball(m_Player, m_Bricks) {
 	InitWindow(Config::WINDOW_WIDTH, Config::WINDOW_HEIGHT, "Arkanoid Project");
 
 	m_RenderTarget = LoadRenderTexture(Config::SCREEN_WIDTH, Config::SCREEN_HEIGHT);
@@ -12,6 +12,13 @@ Game::Game() : m_Ball(m_Player) {
 
 	m_Player.Init();
 	m_Ball.Init();
+
+	auto brick = Brick();
+	m_Bricks.push_back(brick);
+
+	for (Brick& brick : m_Bricks) {
+		brick.Init();
+	}
 
 	SetTargetFPS(60);
 }
@@ -24,7 +31,6 @@ Game::~Game() {
 void Game::Start() {
 	while (!WindowShouldClose())
 	{
-
 		// === Input ===
 		if (IsKeyPressed(KEY_R)) {
 			Reset();
@@ -37,6 +43,9 @@ void Game::Start() {
 		// === Update ===
 		m_Player.Update();
 		m_Ball.Update();
+		for (Brick& brick : m_Bricks) {
+			m_Ball.CheckBrickCollision();
+		}
 
 		BeginTextureMode(m_RenderTarget);
 
@@ -45,6 +54,10 @@ void Game::Start() {
 			// === Draw ===
 			m_Player.Draw();
 			m_Ball.Draw();
+
+			for (Brick& brick : m_Bricks) {
+				brick.Draw();
+			}
 
 		EndTextureMode();
 
@@ -66,6 +79,9 @@ void Game::Start() {
 				DrawFPS(10, 10);
 				m_Ball.DrawDebug(10, 40, 20);
 				m_Player.DrawDebug(10, 70, 20);
+				for (Brick & brick : m_Bricks) {
+					brick.DrawDebug(0, 0 , 0);
+				}
 			}
 
 		EndDrawing();
@@ -75,4 +91,8 @@ void Game::Start() {
 void Game::Reset() {
 	m_Player.Reset();
 	m_Ball.Reset();
+	
+	for (Brick& brick : m_Bricks) {
+		brick.Reset();
+	}
 }

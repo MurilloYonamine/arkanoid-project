@@ -4,10 +4,13 @@
 #pragma once
 #include <cstdint>
 #include <memory>
+#include <vector>
+
 #include "raylib.h"
 
 #include "player.h"
 #include "ball.h"
+#include "brick.h"
 
 class Game {
 
@@ -27,4 +30,6 @@ private:
 
 	Player m_Player;
 	Ball m_Ball;
+	std::vector<Brick> m_Bricks;
+
 };
