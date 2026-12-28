@@ -7,20 +7,20 @@
 class Brick {
 
 public:
-	Brick() = default;
+	Brick(float x, float y);
 	~Brick() = default;
 
-	void Init();
 	void Draw() const;
 	void Disable();
 	void Reset();
 
 	void DrawDebug(int x, int y, int textSize) const;
 
-	inline Rectangle GetCollision() const { return m_Collision; }
+	Rectangle GetCollision() const { return m_Collision; }
+
+	static constexpr Vector2 SIZE = { 4, 1 };
 
 private:
-	static constexpr Vector2 SIZE = { 236, 8 };
 
 	Color m_Color = { 0, 255, 0, 255 }; // green
 	Vector2 m_Position = { 0, 0 };

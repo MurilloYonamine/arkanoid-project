@@ -30,6 +30,11 @@ void Ball::DrawDebug(int x, int y, int textSize) {
 		TextFormat("Ball Direction: (%.2f, %.2f)", m_Direction.x, m_Direction.y),
 		x, y, textSize, LIME
 	);
+
+	DrawText(
+		TextFormat("Ball Position: (%.2f, %.2f)", m_Position.x, m_Position.y),
+		x, y + textSize + 40, textSize, LIME
+	);
 }
 
 void Ball::Update() {

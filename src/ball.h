@@ -20,8 +20,8 @@ public:
 
 	void DrawDebug(int x, int y, int textSize);
 
-	inline float GetRadius() const { return RADIUS; }
-	inline Vector2 GetPosition() const { return m_Position; }
+	float GetRadius() const { return RADIUS; }
+	Vector2 GetPosition() const { return m_Position; }
 	void CheckBrickCollision();
 
 private:
