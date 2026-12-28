@@ -14,7 +14,7 @@ void Player::Init() {
 	m_Collision.height = SIZE.y;
 }
 
-void Player::Draw() {
+void Player::Draw() const {
 	DrawRectangleV(m_Position, SIZE, m_Color);
 }
 
@@ -50,8 +50,9 @@ void Player::Move() {
 	UpdateCollisionPosition();
 }
 
+
 void Player::DrawDebug(int x, int y, int textSize) const {
-	int scale = Config::SCREEN_SCALE;
+	float scale = static_cast<float>(Config::SCREEN_SCALE);
 	Vector2 position = Vector2Scale(m_Position, scale);
 	DrawRectangleLinesEx(
 		{ position.x, position.y, SIZE.x * scale, SIZE.y * scale },

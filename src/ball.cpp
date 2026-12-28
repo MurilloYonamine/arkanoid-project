@@ -1,23 +1,26 @@
+// Author: Murillo Yonamine
+// Date: 27/12/2026
+
 #include "ball.h"
 #include "config.h"
 #include "raymath.h"
 #include <iostream>
 
-Ball::Ball(const Player & player) : m_Player(player) {
-	m_Collision.height = RADIUS;
-	m_Collision.width = RADIUS;
+Ball::Ball(const Player & player, std::vector<Brick>& bricks)
+	: m_Player(player), m_Bricks(bricks)
+{
 }
 
 void Ball::Init() {
 	SetInitialPosition();
 }
 
-void Ball::Draw() {
+void Ball::Draw() const {
 	DrawCircleV(m_Position, RADIUS, m_Color);
 }
 
 void Ball::DrawDebug(int x, int y, int textSize) {
-	int scale = Config::SCREEN_SCALE;
+	float scale = static_cast<float>(Config::SCREEN_SCALE);
 	Vector2 position = Vector2Scale(m_Position, scale);
 
 	DrawCircleLinesV(position, RADIUS * scale, LIME);
@@ -30,11 +33,23 @@ void Ball::DrawDebug(int x, int y, int textSize) {
 }
 
 void Ball::Update() {
-	Rectangle playerCollision = m_Player.GetCollision();
-	bool isColliding = CheckCollisionCircleRec(m_Position, RADIUS, playerCollision);
-
+	// ball movement
 	m_Position.y = m_Position.y + (m_Direction.y * m_Speed.y);
 	m_Position.x = m_Position.x + (m_Direction.x * m_Speed.x);
+
+	// Collisions
+	CheckPlayerCollision();
+	CheckWallCollisions();
+}
+
+void Ball::Reset() {
+	SetInitialPosition();
+	m_Direction = { 0, 0.8f };
+}
+
+void Ball::CheckPlayerCollision() {
+	Rectangle playerCollision = m_Player.GetCollision();
+	bool isColliding = CheckCollisionCircleRec(m_Position, RADIUS, playerCollision);
 
 	if (isColliding && !m_WasColliding)
 	{
@@ -48,7 +63,9 @@ void Ball::Update() {
 		m_Direction.y = directionY / static_cast<float>(magnitude);
 	}
 	m_WasColliding = isColliding;
+}
 
+void Ball::CheckWallCollisions() {
 	if (m_Position.y > Config::SCREEN_HEIGHT - RADIUS) {
 		m_Direction.y *= -1;
 	}
@@ -64,17 +81,30 @@ void Ball::Update() {
 	if (m_Position.x < RADIUS) {
 		m_Direction.x *= -1;
 	}
-
-	UpdateCollisionPosition();
 }
 
-void Ball::Reset() {
-	SetInitialPosition();
-}
+void Ball::CheckBrickCollision() {
+	for (size_t i = 0; i < m_Bricks.size(); i++) {
+		Brick& brick = m_Bricks[i];
 
-void Ball::UpdateCollisionPosition() {
-	m_Collision.x = m_Position.x;
-	m_Collision.y = m_Position.y;
+		Rectangle brickCollision = brick.GetCollision();
+		bool isColliding = CheckCollisionCircleRec(m_Position, RADIUS, brickCollision);
+		if (isColliding && !m_WasColliding)
+		{
+			std::cout << "Collision with brick " << i << std::endl;
+			float directionY = 1;
+
+			float mid = brickCollision.width / 2;
+			float directionX = (m_Position.x - (mid + brickCollision.x)) / mid;
+
+			double magnitude = sqrt(pow(directionX, 2) + pow(directionY, 2));
+			m_Direction.x = directionX / static_cast<float>(magnitude);
+			m_Direction.y = directionY / static_cast<float>(magnitude);
+
+			brick.Disable();
+		}
+		m_WasColliding = isColliding;
+	}
 }
 
 void Ball::SetInitialPosition() {
@@ -83,8 +113,6 @@ void Ball::SetInitialPosition() {
 
 	m_Position.x = (screenWidth - RADIUS) / 2;
 	m_Position.y = (screenHeight / 2) - RADIUS;
-
-	UpdateCollisionPosition();
 }
 
 void Ball::DrawArrow(Vector2 origin, Vector2 direction, float length, Color color) {

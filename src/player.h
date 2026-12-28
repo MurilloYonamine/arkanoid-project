@@ -12,7 +12,7 @@ public:
 	~Player() = default;
 
 	void Init();
-	void Draw();
+	void Draw() const;
 	void Update();
 	void Reset();
 
