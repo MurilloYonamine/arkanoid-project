@@ -32,4 +32,5 @@ private:
 	Ball m_Ball;
 	std::vector<Brick> m_Bricks;
 
+	void DrawMap();
 };
