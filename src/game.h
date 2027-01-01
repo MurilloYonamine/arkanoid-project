@@ -8,9 +8,12 @@
 
 #include "raylib.h"
 
+#include "game_state.h"
+
 #include "player.h"
 #include "ball.h"
 #include "brick.h"
+#include "menu.h"
 
 class Game {
 
@@ -28,10 +31,14 @@ private:
 	bool m_ShowDebug = false;
 
 	RenderTexture2D m_RenderTarget;
+	GameStateManager m_StateManager;
 
+	Menu m_Menu;
 	Player m_Player;
 	Ball m_Ball;
 	std::vector<Brick> m_Bricks;
 
+	void HandleInput();
+	void Draw();
 	void DrawMap();
 };
