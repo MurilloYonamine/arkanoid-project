@@ -19,6 +19,7 @@ public:
 	~Game();
 
 	void Start();
+	void Update();
 	void Reset();
 
 private:

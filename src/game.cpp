@@ -11,12 +11,8 @@ Game::Game() : m_Ball(m_Player, m_Bricks) {
 	m_RenderTarget = LoadRenderTexture(Config::SCREEN_WIDTH, Config::SCREEN_HEIGHT);
 	SetTextureFilter(m_RenderTarget.texture, TEXTURE_FILTER_POINT);
 
-	m_Player.Init();
-	m_Ball.Init();
-
-	DrawMap();
-
 	SetTargetFPS(60);
+	Start();
 }
 
 Game::~Game() {
@@ -25,6 +21,13 @@ Game::~Game() {
 }
 
 void Game::Start() {
+	m_Player.Init();
+	m_Ball.Init();
+
+	DrawMap();
+}
+
+void Game::Update() {
 	while (!WindowShouldClose())
 	{
 		// === Input ===
@@ -42,40 +45,40 @@ void Game::Start() {
 
 		BeginTextureMode(m_RenderTarget);
 
-		ClearBackground(m_BackgroundColor);
+			ClearBackground(m_BackgroundColor);
 
-		// === Draw ===
-		m_Player.Draw();
-		m_Ball.Draw();
+			// === Draw ===
+			m_Player.Draw();
+			m_Ball.Draw();
 
-		for (Brick & brick : m_Bricks) {
-			brick.Draw();
-		}
+			for (Brick & brick : m_Bricks) {
+				brick.Draw();
+			}
 
 		EndTextureMode();
 
 		BeginDrawing();
 
-		ClearBackground(BLACK);
+			ClearBackground(BLACK);
 
-		DrawTexturePro(
-			m_RenderTarget.texture,
-			{ 0, 0, Config::SCREEN_WIDTH, -Config::SCREEN_HEIGHT },
-			{ 0, 0, Config::WINDOW_WIDTH, Config::WINDOW_HEIGHT },
-			{ 0, 0 },
-			0.0f,
-			WHITE
-		);
+			DrawTexturePro(
+				m_RenderTarget.texture,
+				{ 0, 0, Config::SCREEN_WIDTH, -Config::SCREEN_HEIGHT },
+				{ 0, 0, Config::WINDOW_WIDTH, Config::WINDOW_HEIGHT },
+				{ 0, 0 },
+				0.0f,
+				WHITE
+			);
 
-		// === Debug ===
-		if (m_ShowDebug) {
-			DrawFPS(10, 10);
-			m_Ball.DrawDebug(10, 40, 20);
-			m_Player.DrawDebug(10, 70, 20);
-			for (Brick & brick : m_Bricks) {
-				brick.DrawDebug();
+			// === Debug ===
+			if (m_ShowDebug) {
+				DrawFPS(10, 10);
+				m_Ball.DrawDebug(10, 40, 20);
+				m_Player.DrawDebug(10, 70, 20);
+				for (Brick & brick : m_Bricks) {
+					brick.DrawDebug();
+				}
 			}
-		}
 
 		EndDrawing();
 	}
